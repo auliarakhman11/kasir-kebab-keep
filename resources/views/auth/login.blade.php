@@ -35,10 +35,16 @@
                             <form class="form-auth-small" action="{{ route('login') }}" method="post">
                                 @csrf
                                 <div class="form-group">
-                                    <label for="username" class="control-label sr-only">Username</label>
-                                    <input type="text" class="form-control" id="username"
+                                    <label for="username" class="control-label sr-only">Outlet</label>
+                                    {{-- <input type="text" class="form-control" id="username"
                                         placeholder="Masukan Username" value="{{ old('username') }}" name="username"
-                                        required>
+                                        required> --}}
+                                    <select name="username" class="form-control">
+                                        <option value="">Pilih Outlet</option>
+                                        @foreach ($users as $u)
+                                            <option value="{{ $u->username }}">{{ $u->name }}</option>
+                                        @endforeach
+                                    </select>
                                     @error('username')
                                         <div class="text-danger">
                                             {{ $message }}

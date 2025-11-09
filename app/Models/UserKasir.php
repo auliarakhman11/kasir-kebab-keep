@@ -19,6 +19,6 @@ class UserKasir extends Model
 
     public function cabang()
     {
-        return $this->belongsTo(Cabang::class,'cabang_id','id');
+        return $this->belongsTo(Cabang::class, 'cabang_id', 'id');
     }
 }

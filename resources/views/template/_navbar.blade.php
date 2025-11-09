@@ -80,9 +80,12 @@
                                     notifications</a></li>
                         </ul>
                     </li> --}}
-                    <li>
-                        <a href="{{ route('logout') }}" class="icon-menu"><i class="fa fa-power-off"></i></a>
+                    <li><a href="#modal_cart" data-toggle="modal" class="icon-menu"><i class="fa fa-shopping-bag"
+                                aria-hidden="true"></i></a>
                     </li>
+                    {{-- <li>
+                        <a href="{{ route('logout') }}" class="icon-menu"><i class="fa fa-power-off"></i></a>
+                    </li> --}}
                 </ul>
             </div>
         </div>

@@ -13,7 +13,10 @@ class AuthController extends Controller
 {
     public function login_page()
     {
-        return view('auth.login', ['title' => 'Login Page']);
+        return view('auth.login', [
+            'title' => 'Login Page',
+            'users' => User::select('users_kasir.*')->join('cabang', 'users_kasir.cabang_id', '=', 'cabang.id')->where('cabang.off', 0)->get()
+        ]);
     }
 
     public function login(Request $request)
@@ -30,21 +33,14 @@ class AuthController extends Controller
         $user = User::where('username', $request->username)->first();
 
         if ($user) {
+            // dd($request->password);
             if (Hash::check($request->password, $user->password)) {
                 // dd($user);
-                if ($user->aktif) {
+                Auth::login($user);
 
-                    Auth::login($user);
-                    session()->put('username', $user->username);
-                    session()->put('role', $user->role);
-                    session()->put('name', $user->name);
-
-                    return redirect(route('home'));
-                } else {
-                    throw ValidationException::withMessages([
-                        'username' => 'User tidak aktif'
-                    ]);
-                }
+                session()->put('username', $user->username);
+                session()->put('name', $user->name);
+                return redirect(route('kasir'));
             } else {
                 throw ValidationException::withMessages([
                     'username' => 'Username atau password salah'

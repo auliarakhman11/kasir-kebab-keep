@@ -25,4 +25,9 @@ class Produk extends Model
     {
         return $this->hasMany(ProdukCabang::class, 'produk_id', 'id');
     }
+
+    public function resep()
+    {
+        return $this->hasMany(Resep::class, 'produk_id', 'id');
+    }
 }
